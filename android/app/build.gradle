@@ -105,6 +105,13 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
+
+    // Required for PAX POS Link Android Library
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['src/main/jniLibs']
+        }
+    }
 }
 
 dependencies {
@@ -116,4 +123,13 @@ dependencies {
     } else {
         implementation jscFlavor
     }
+
+    // PAX POS Link SDK and dependencies
+    implementation files('libs/PAX_POSLinkAndroid_20240425.jar')
+    implementation files('libs/POSLink_Core_Android_V2.00.03_20230828.jar')
+    implementation files('libs/PaxLog_1.0.11_20220921.jar')
+    implementation files('libs/GLComm_V1.12.01_20230515.jar')
+    implementation files('libs/GLExtPrinter_V1.01.01_20191225.jar')
+    implementation files('libs/zxing-core-3.3.3.jar')
+    // Note: okhttp, okio, gson, jsch already provided by React Native or not needed
 }

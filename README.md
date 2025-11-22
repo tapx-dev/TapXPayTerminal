@@ -1,97 +1,270 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# TapXPay Terminal
 
-# Getting Started
+A React Native payment terminal application that accepts both traditional card payments (via PAX devices) and cryptocurrency payments (via BLE). Built with the TAPX Design System for a premium, consistent user experience.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Features
 
-## Step 1: Start Metro
+- 💳 **Card Payments**: Contactless payments via PAX terminals
+- ₿ **Crypto Payments**: USDC payments on Solana via BLE
+- 🎨 **Premium UI**: Glass morphism design with TAPX Design System
+- 📱 **Mobile-First**: Optimized for Android tablets/devices
+- 🔒 **Secure**: BLE-based secure communication for crypto payments
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Design System
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+This app uses the TAPX Design System for visual consistency and maintainability. Key features:
 
-```sh
-# Using npm
-npm start
+- **Glass Morphism**: Modern, premium card effects
+- **Semantic Colors**: Success (green), Warning (yellow), Error (red)
+- **Typography Scale**: Consistent font sizes and weights
+- **Spacing System**: 4px-based spacing scale
+- **Component Presets**: Reusable button and card styles
 
-# OR using Yarn
-yarn start
+### Quick Reference
+
+```typescript
+import theme from './src/theme/design-system';
+
+// Colors
+theme.colors.neutrals.black
+theme.colors.semantic.success
+theme.colors.opacity.white10
+
+// Typography
+theme.typography.fontSize.h3
+theme.typography.fontWeight.bold
+
+// Spacing
+theme.spacing.xl
+theme.borderRadius.full
 ```
 
-## Step 2: Build and run your app
+For more details, see:
+- [DESIGN_SYSTEM_QUICK_REF.md](./DESIGN_SYSTEM_QUICK_REF.md) - Quick reference guide
+- [DESIGN_SYSTEM_INTEGRATION.md](./DESIGN_SYSTEM_INTEGRATION.md) - Complete integration guide
+- [DESIGN_SYSTEM_CHANGES.md](./DESIGN_SYSTEM_CHANGES.md) - Visual changes summary
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## Project Structure
 
-### Android
+```
+src/
+├── screens/
+│   ├── AmountEntryScreen.tsx    # Enter payment amount
+│   ├── PaymentMethodScreen.tsx  # Choose card or crypto
+│   └── CryptoScreen.tsx          # Crypto payment flow
+├── services/
+│   ├── BLEPeripheralService.ts  # BLE peripheral for crypto
+│   └── BLEService.ts             # BLE utilities
+├── modules/
+│   └── POSLink.ts                # PAX terminal integration
+├── theme/
+│   └── design-system.ts          # TAPX Design System theme
+├── navigation/
+│   └── types.ts                  # Navigation types
+└── config/
+    └── index.ts                  # App configuration
+```
 
-```sh
-# Using npm
+## Getting Started
+
+> **Note**: Make sure you have completed the [React Native Environment Setup](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+
+### Prerequisites
+
+- Node.js 18+
+- React Native development environment
+- Android Studio (for Android development)
+- PAX terminal SDK files (for card payments)
+
+### Installation
+
+1. Install dependencies:
+
+```bash
+npm install
+# or
+yarn install
+```
+
+2. For Android, place PAX SDK files in `android/app/libs/`:
+   - `paxstoresdk.jar`
+   - `paydroidapi.jar`
+   - `poslink.jar`
+   - Other PAX SDK JARs
+
+3. Build and run:
+
+```bash
+# Android
 npm run android
 
-# OR using Yarn
+# or
 yarn android
 ```
 
-### iOS
+## Usage
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+### Payment Flow
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+1. **Amount Entry**: Enter the payment amount
+2. **Payment Method**: Choose between Card or Crypto
+3. **Card Payment**: Tap card/phone on PAX terminal
+4. **Crypto Payment**: Customer taps phone with wallet app
 
-```sh
-bundle install
+### BLE Crypto Payments
+
+The app advertises as a BLE peripheral:
+- Service UUID: `12ab3456-789c-def0-1234-56789abcdef0`
+- Merchant receives transaction details
+- Customer confirms via wallet app
+- Transaction processed on Solana blockchain
+
+## Development
+
+### Run Metro
+
+```bash
+npm start
+# or
+yarn start
 ```
 
-Then, and every time you update your native dependencies, run:
+### Android Development
 
-```sh
-bundle exec pod install
+```bash
+npm run android
+# or
+yarn android
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+### Debugging
 
-```sh
-# Using npm
-npm run ios
+- **Dev Menu**: Cmd+M (macOS) or Ctrl+M (Windows/Linux)
+- **Reload**: Press R in the emulator
+- **Inspect Element**: Shake device or Cmd+D (macOS)
 
-# OR using Yarn
-yarn ios
+## Design System Usage
+
+### Creating New Components
+
+1. Import the theme:
+
+```typescript
+import theme from '../theme/design-system';
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+2. Use theme tokens in styles:
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```typescript
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: theme.colors.neutrals.black,
+    padding: theme.spacing.xl,
+  },
+  button: {
+    backgroundColor: theme.colors.neutrals.white,
+    borderRadius: theme.borderRadius.full,
+    ...theme.shadows.md,
+  },
+  card: {
+    ...theme.components.card.glass,
+  },
+});
+```
 
-## Step 3: Modify your app
+### Best Practices
 
-Now that you have successfully run the app, let's make changes!
+- ✅ Use theme tokens for all colors, spacing, and typography
+- ✅ Apply glass morphism to cards
+- ✅ Use full border radius for buttons
+- ✅ Follow semantic color usage (success, warning, error)
+- ✅ Maintain consistent spacing
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## Testing
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### Manual Testing Checklist
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+- [ ] Amount entry accepts valid amounts
+- [ ] Card payment initiates PAX terminal
+- [ ] Crypto payment starts BLE advertising
+- [ ] Success/error states display correctly
+- [ ] Navigation works between screens
+- [ ] Design system styles apply correctly
 
-## Congratulations! :tada:
+### BLE Testing
 
-You've successfully run and modified your React Native App. :partying_face:
+See [BLE_INTEGRATION.md](./BLE_INTEGRATION.md) for BLE testing guide.
 
-### Now what?
+## Configuration
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+Edit `src/config/index.ts` to configure:
+- Merchant wallet address
+- Solana network (mainnet/devnet)
+- BLE service UUIDs
+- App settings
 
-# Troubleshooting
+## Troubleshooting
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+### PAX Terminal Issues
 
-# Learn More
+1. Ensure PAX SDK JARs are in `android/app/libs/`
+2. Rebuild the project: `cd android && ./gradlew clean`
+3. Check device is connected: `adb devices`
 
-To learn more about React Native, take a look at the following resources:
+### BLE Issues
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+1. Check Bluetooth permissions in `AndroidManifest.xml`
+2. Verify BLE is supported on device
+3. Test with BLE scanner app first
+
+### Build Issues
+
+```bash
+# Clean Android build
+cd android
+./gradlew clean
+cd ..
+
+# Clear Metro cache
+npm start -- --reset-cache
+```
+
+## Documentation
+
+- [DESIGN_SYSTEM_INTEGRATION.md](./DESIGN_SYSTEM_INTEGRATION.md) - Design system guide
+- [DESIGN_SYSTEM_QUICK_REF.md](./DESIGN_SYSTEM_QUICK_REF.md) - Quick reference
+- [DESIGN_SYSTEM_CHANGES.md](./DESIGN_SYSTEM_CHANGES.md) - What changed
+- [BLE_INTEGRATION.md](./BLE_INTEGRATION.md) - BLE implementation details
+
+## Technologies
+
+- **React Native** - Mobile framework
+- **TypeScript** - Type safety
+- **React Navigation** - Navigation
+- **PAX SDK** - Card payment integration
+- **react-native-ble-plx** - Bluetooth Low Energy
+- **@solana/web3.js** - Solana blockchain integration
+
+## Contributing
+
+When contributing, please:
+1. Follow the design system guidelines
+2. Use TypeScript for type safety
+3. Test on physical Android devices
+4. Document new features
+5. Maintain consistent styling
+
+## License
+
+Proprietary - TapXPay
+
+## Support
+
+For issues or questions:
+- Check documentation files
+- Review BLE integration guides
+- Test with provided debugging tools
+
+---
+
+**Built with ❤️ using the TAPX Design System**
